@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><title>DayMark</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ff;--card:#fff;--tx:#14204d;--mut:#7a86ad;--pri:#2f5bff;--sh:0 6px 24px rgba(47,91,255,.10);--trk:rgba(47,91,255,.13);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1430;--card:#18214a;--tx:#eef1ff;--mut:#9aa6d6;--pri:#6f8dff;--sh:0 6px 24px rgba(0,0,0,.3);--trk:rgba(255,255,255,.12)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 15px/1.4 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:480px;margin:auto;padding:14px 16px 120px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+h1{font-size:27px;margin:6px 0 2px;font-weight:800;letter-spacing:-.5px}
+h2{font-size:18px;margin:18px 0 10px;font-weight:800}
+.mut,small{color:var(--mut)}small{font-size:10px}
+.brand{font-weight:800;color:var(--pri);display:flex;gap:8px;align-items:center;font-size:16px}
+.card{background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:18px;margin-bottom:14px}
+.hero{text-align:center;position:relative}
+.hero svg{transform:rotate(-90deg);display:block;margin:auto}
+.pg{animation:dr .7s ease-out}@keyframes dr{from{stroke-dashoffset:var(--C)}}
+.big{position:absolute;left:0;right:0;top:44px}
+.big b{font-size:52px;font-weight:800;line-height:1;display:block;letter-spacing:-2px}
+.msg{font-weight:800;font-size:18px;margin:10px 0 12px}
+.bar{height:8px;border-radius:9px;background:var(--trk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:9px;transition:width .5s}
+.cat{background:color-mix(in srgb,var(--c) 17%,var(--card));border-radius:26px;padding:14px;margin-bottom:12px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hd b{flex:1;font-size:17px}
+.em{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:var(--c);flex:none}
+.sc{font-weight:800;font-size:18px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.dot{aspect-ratio:1;border-radius:50%;border:2px solid var(--c);font-size:11px;font-weight:700;color:var(--mut);transition:background .2s}
+.dot.on{background:var(--c);color:#14204d}
+.dot.pop{animation:pop .35s}@keyframes pop{50%{transform:scale(1.4)}}
+.lnk{color:var(--pri);font-weight:700;padding:8px 0}
+.stp{display:flex;gap:10px;margin-top:12px}
+.stp>div{flex:1;background:var(--card);border-radius:18px;padding:8px 10px;text-align:center}
+.stp .r{display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:800}
+.stp button{width:40px;height:40px;border-radius:50%;background:var(--c);font-size:22px;font-weight:800;color:#14204d}
+.tot{text-align:center;font-weight:800;margin-top:10px}
+.pbtn{display:block;width:100%;background:var(--pri);color:#fff;border-radius:18px;padding:15px;font-weight:800;text-align:center;margin:10px 0}
+.tabs{display:flex;background:var(--trk);border-radius:16px;padding:4px;margin:10px 0}
+.tabs button{flex:1;padding:9px;border-radius:12px;font-weight:700;color:var(--mut)}
+.tabs .a{background:var(--card);color:var(--pri);box-shadow:var(--sh)}
+.pn{display:flex;align-items:center;justify-content:space-between;font-weight:800}
+.pn button{font-size:24px;width:44px;height:44px;color:var(--pri)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.g2 .card{margin:0;padding:14px}.g2 b{font-size:24px;font-weight:800;display:block}
+.bars{display:flex;align-items:flex-end;gap:3px;height:160px}
+.b{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.t{flex:1;width:100%;display:flex;align-items:flex-end}.t i{display:block;width:100%;border-radius:7px 7px 3px 3px;transition:height .5s}
+.row{display:grid;grid-template-columns:120px 1fr 36px;gap:8px;align-items:center;margin:8px 0}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row b{text-align:right}
+.day{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.pill{min-width:54px;text-align:center;padding:10px 6px;border-radius:16px;font-weight:800;font-size:19px;background:var(--trk);color:var(--pri)}
+.cr{display:flex;align-items:center;gap:8px;margin-bottom:10px}.cr b{flex:1;overflow:hidden;text-overflow:ellipsis}
+.cr button{width:38px;height:38px;border-radius:12px;background:var(--trk)}
+#m{position:fixed;inset:0;background:rgba(10,16,48,.5);display:none;align-items:flex-end;z-index:20}#m.show{display:flex}
+.sheet{background:var(--card);width:100%;max-width:480px;margin:auto;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
+input{width:100%;font:inherit;font-size:16px;padding:13px;border-radius:14px;border:2px solid var(--trk);background:var(--bg);color:var(--tx);margin:8px 0}
+.eg,.cg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.eg button{width:44px;height:44px;border-radius:14px;font-size:24px;background:var(--trk)}
+.cg button{width:36px;height:36px;border-radius:50%}
+.sel{outline:3px solid var(--pri);outline-offset:2px}
+#err{color:#e0405a;font-weight:700;min-height:20px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);box-shadow:0 -4px 20px rgba(47,91,255,.12);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;font-size:11px;font-weight:700;color:var(--mut);display:grid;gap:2px;justify-items:center}
+nav button span{font-size:22px}nav .a{color:var(--pri)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.chips button{padding:8px 12px;border-radius:14px;background:var(--trk);font-weight:700}.chips .a{background:var(--pri);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="v"></main>
+<nav><button data-a="tab" data-t="today"><span>🏠</span>Avui</button><button data-a="tab" data-t="hist"><span>📅</span>Historial</button><button data-a="tab" data-t="stats"><span>📊</span>Gràfiques</button><button data-a="tab" data-t="cfg"><span>⚙️</span>Configuració</button></nav>
+<div id="m"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0"),K=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fm=n=>(Math.round(n*10)/10).toString().replace(".",","),hm=m=>Math.floor(m/60)+" h "+m%60+" min";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),dl=(k,o)=>{const p=k.split("-");return new Date(p[0],p[1]-1,p[2]).toLocaleDateString("ca-ES",o)};
+const PAL=["#ff8fa3","#ffb36b","#ffd166","#7ddc9b","#5fd0e0","#7aa2ff","#b79cff","#f59be0"];
+const EMO=["📚","🏫","💪","🌙","🍎","📖","🎧","🎨","⚽","🧘","💧","🧠","💻","🎹","🚶","🧹","🤝","🌳","✍️","🛌","🥗","🏃","🎯","❤️","🗣️","📝","🎮","☀️"];
+let S=null;try{S=JSON.parse(localStorage.getItem("dailyscore1"))}catch(e){}
+const DEF=()=>({cats:[{id:"c1",name:"Estudi",emoji:"📚",color:PAL[5],hours:1},{id:"c2",name:"Institut",emoji:"🏫",color:PAL[1]},{id:"c3",name:"Entrenament",emoji:"💪",color:PAL[0]},{id:"c4",name:"Son i descans",emoji:"🌙",color:PAL[6],hours:1},{id:"c5",name:"Alimentació",emoji:"🍎",color:PAL[3]}],days:{}});
+if(!S||!S.cats)S=DEF();
+const FB={apiKey:"AIzaSyDbr5_NSZvJkM-xo0CEa1pkHfyTAYelwlo",authDomain:"daymark-e98e2.firebaseapp.com",projectId:"daymark-e98e2",appId:"1:995967467249:web:940003a7c858ef0fcef350"};
+const CLOUD=typeof firebase!=="undefined"&&!!FB.apiKey;
+let U=null,db=null,LK="dailyscore1",tmr=null,ss="",HS="",lm="in";
+function norm(){S.cats.forEach(c=>{if(c.study){c.hours=1;delete c.study}if(c.id=="c4"&&c.hours==null)c.hours=1});Object.keys(S.days).forEach(k=>{const d=S.days[k];d.hrs=d.hrs||{};d.hsnap=d.hsnap||{};if(d.study!=null){if(d.study>0){d.hrs.c1=d.study;d.hsnap.c1={n:"Estudi",e:"📚",c:PAL[5]}}delete d.study}})}
+norm();
+const push=()=>{ss="Sincronitzant…";db.collection("users").doc(U.uid).set({data:JSON.stringify(S),t:Date.now()}).then(()=>{ss="Dades guardades al núvol ✓"}).catch(()=>{ss="No s’ha pogut guardar al núvol"}).then(()=>{if(tab=="cfg")render()})};
+const save=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}if(U){clearTimeout(tmr);tmr=setTimeout(push,700)}};
+const T=K(new Date());let tab="today",cur=T,per="w",off=0,open=null,tapped=null,M=null,AF=null;
+const glob=d=>{const v=Object.values(d.scores);return v.length?v.reduce((a,b)=>a+b)/v.length:null};
+const ens=k=>S.days[k]||(S.days[k]={hrs:{},hsnap:{},scores:{},snap:{},g:null});
+const fin=k=>{const d=S.days[k];if(d){d.g=glob(d);if(!Object.keys(d.scores).length&&!Object.values(d.hrs).some(x=>x>0))delete S.days[k]}save()};
+const msg=g=>g==null?"Encara no has valorat el dia.":g>=9?"Un dia excel·lent!":g>=7?"Molt bon dia!":g>=5?"Un dia correcte, demà més.":"Demà tens una nova oportunitat.";
+function vToday(){const d=S.days[cur]||{hrs:{},hsnap:{},scores:{},snap:{}},g=glob(d),n=S.cats.length,r=S.cats.filter(c=>d.scores[c.id]).length,C=2*Math.PI*70;
+return `<div class="brand"><span style="font-size:22px">◔</span>DayMark</div>
+<h1>${cur==T?"Com t’ha anat avui?":"Editant un altre dia"}</h1><div class="mut">${cap(dl(cur,{weekday:"long",day:"numeric",month:"long"}))}</div>
+${cur!=T?`<button class="lnk" data-a="gotoday">← Tornar a avui</button>`:""}
+<div class="card hero" style="margin-top:14px"><svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" fill="none" stroke="var(--trk)" stroke-width="15"/><circle class="pg" cx="90" cy="90" r="70" fill="none" stroke="var(--pri)" stroke-width="15" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-(g||0)/10)}" style="--C:${C}"/></svg>
+<div class="big"><b>${g==null?"—":fm(g)}</b><span class="mut">${g==null?"sense valorar":"sobre 10"}</span></div>
+<div class="msg">${msg(g)}</div><div class="bar"><i style="width:${n?r/n*100:0}%"></i></div><small>${r} de ${n} categories valorades</small></div>
+${S.cats.map(c=>{const s=d.scores[c.id]||0;return `<div class="cat" style="--c:${c.color}"><div class="hd"><div class="em">${c.emoji}</div><b>${esc(c.name)}</b>${s?`<span class="sc">${s}/10</span>`:""}</div>
+<div class="dots">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<button class="dot${i<=s?" on":""}${tapped==c.id+i?" pop":""}" data-a="dot" data-c="${c.id}" data-n="${i}" aria-label="${i}">${i}</button>`).join("")}</div>
+${s?`<button class="lnk" style="font-size:13px;padding:8px 0 0" data-a="clr" data-c="${c.id}">Treure la puntuació</button>`:""}
+${c.hours?stp(c,d.hrs[c.id]||0):""}</div>`}).join("")||`<div class="card mut">No tens cap categoria. Afegeix-ne una a Configuració.</div>`}`}
+function vHist(){const ks=Object.keys(S.days).sort().reverse();
+return `<h1>Historial</h1><div class="mut">Tots els dies guardats</div><div style="height:12px"></div>`+(ks.length?ks.map(k=>{const d=S.days[k],n=Object.keys(d.scores).length;
+return `<div class="card"><button class="day" data-a="open" data-k="${k}"><div class="pill">${d.g==null?"—":fm(d.g)}</div><div style="flex:1"><b>${cap(dl(k,{weekday:"short",day:"numeric",month:"short",year:"numeric"}))}</b><div class="mut">${n} ${n==1?"categoria valorada":"categories valorades"} · ${hsum(d)}</div></div></button>
+${open==k?`<div style="margin-top:12px">${Object.keys(d.scores).map(i=>{const s=d.snap[i]||{e:"•",n:"Categoria"};return `<div class="cr"><span>${s.e}</span><b>${esc(s.n)}</b><span>${d.scores[i]}/10</span></div>`}).join("")||'<div class="mut">Només hi ha hores d’estudi.</div>'}<button class="pbtn" data-a="edit" data-k="${k}">Editar aquest dia</button><button class="lnk" data-a="delday" data-k="${k}">Eliminar el dia</button></div>`:""}</div>`}).join(""):`<div class="card mut" style="text-align:center">Encara no hi ha cap dia guardat.<br>Valora el teu primer dia a «Avui».</div>`)}
+function bk(){const t=new Date(),B=[],ks=Object.keys(S.days);let lab="";
+if(per=="w"){const m=new Date(t);m.setDate(t.getDate()-(t.getDay()+6)%7+off*7);const e=new Date(m);e.setDate(m.getDate()+6);lab=m.getDate()+" – "+e.getDate()+" "+e.toLocaleDateString("ca-ES",{month:"short"});
+for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);B.push({l:"dl dt dc dj dv ds dg".split(" ")[i],k:[K(d)]})}}
+else if(per=="m"){const f=new Date(t.getFullYear(),t.getMonth()+off,1),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();lab=cap(f.toLocaleDateString("ca-ES",{month:"long",year:"numeric"}));
+for(let i=1;i<=n;i++)B.push({l:i%5==1?i:"",k:[f.getFullYear()+"-"+pad(f.getMonth()+1)+"-"+pad(i)]})}
+else{const Y=t.getFullYear()+off;lab=""+Y;for(let m=0;m<12;m++)B.push({l:"GFMAMJJASOND"[m],k:ks.filter(k=>k.startsWith(Y+"-"+pad(m+1)))})}
+B.forEach(b=>{b.ds=b.k.map(k=>S.days[k]).filter(Boolean);const g=b.ds.filter(d=>d.g!=null);b.g=g.length?g.reduce((a,d)=>a+d.g,0)/g.length:null;b.s=b.ds.reduce((a,d)=>a+(d.hrs[HS]||0),0)});return{lab,B}}
+let sel={};
+function line(id,v,lo,hi,tk,f,l,c){const W=340,H=190,L=28,R=12,P=36,Bt=26,w=W-L-R,h=H-P-Bt,n=v.length,X=i=>L+(n>1?i*w/(n-1):w/2),Y=x=>P+h-(x-lo)/(hi-lo)*h,ok=v.map((x,i)=>x!=null?i:-1).filter(i=>i>=0);
+let s=sel[id]!=null&&v[sel[id]]!=null?sel[id]:(ok.length?ok[ok.length-1]:-1),o=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;overflow:visible"><defs><linearGradient id="gr${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c};stop-opacity:.28"/><stop offset="1" style="stop-color:${c};stop-opacity:0"/></linearGradient></defs>`;
+tk.forEach(t=>{o+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--trk)"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" font-size="11" style="fill:var(--mut)">${t}</text>`});
+let seg=[];const fl=()=>{if(seg.length){const p=seg.map(i=>X(i)+","+Y(v[i])).join(" L");o+=`<path d="M${X(seg[0])},${Y(lo)} L${p} L${X(seg[seg.length-1])},${Y(lo)}Z" fill="url(#gr${id})"/><path d="M${p}" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke:${c}"/>`}seg=[]};
+v.forEach((x,i)=>{if(x==null)fl();else seg.push(i)});fl();
+l.forEach((t,i)=>{if(t!=="")o+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" style="fill:var(--mut)">${t}</text>`});
+ok.forEach(i=>{if(n<=12||i==s)o+=`<circle cx="${X(i)}" cy="${Y(v[i])}" r="${i==s?6:4}" stroke-width="3" style="stroke:${c};fill:${i==s?"var(--card)":c}"/>`;o+=`<rect x="${X(i)-w/n/2}" y="0" width="${w/n}" height="${H}" fill="transparent" data-a="pt" data-ch="${id}" data-i="${i}"/>`});
+if(s>=0){const t=f(v[s]),tw=t.length*8+20,bx=Math.min(Math.max(X(s)-tw/2,2),W-tw-2),by=Math.max(Y(v[s])-40,2);o+=`<rect x="${bx}" y="${by}" width="${tw}" height="26" rx="10" style="fill:${c}"/><path d="M${X(s)-5},${by+26} L${X(s)+5},${by+26} L${X(s)},${by+32}Z" style="fill:${c}"/><text x="${bx+tw/2}" y="${by+18}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${t}</text>`}
+return o+"</svg>"}
+const gChart=B=>{const n=B.map(b=>b.g).filter(x=>x!=null),lo=n.length?Math.max(0,Math.floor(Math.min(...n))-2):0,a=lo-lo%2,tk=[];for(let t=a;t<=10;t+=2)tk.push(t);return line("g",B.map(b=>b.g),a,10,tk,fm,B.map(b=>b.l),"var(--pri)")};
+const sChart=B=>{const v=B.map(b=>b.ds.length?b.s/60:null),m=Math.max(1,Math.ceil(Math.max(0,...v.filter(x=>x!=null)))),st=Math.ceil(m/4),hi=st*Math.ceil(m/st),tk=[];for(let t=0;t<=hi;t+=st)tk.push(t);return line("s",v,0,hi,tk,x=>hm(Math.round(x*60)),B.map(b=>b.l),PAL[4])};
+const bars=(v,mx,c,f,l)=>`<div class="bars">${v.map((x,i)=>`<div class="b"><small>${x&&v.length<=12?f(x):""}</small><div class="t"><i style="height:${x?Math.max(3,x/mx*100):0}%;background:${c}"></i></div><small>${l[i]}</small></div>`).join("")}</div>`;
+function vStats(){const hc=hopts();if(!hc.some(x=>x.id==HS))HS=hc.length?hc[0].id:"";const{lab,B}=bk(),all=B.flatMap(b=>b.ds),gs=all.filter(d=>d.g!=null),tot=all.reduce((a,d)=>a+(d.hrs[HS]||0),0),ag={};
+all.forEach(d=>Object.keys(d.scores).forEach(i=>{const s=d.snap[i];if(!s)return;const a=ag[s.n]||(ag[s.n]={e:s.e,c:s.c,t:0,n:0});a.t+=d.scores[i];a.n++}));
+const st=(a,b)=>`<div class="card"><small>${a}</small><b>${b}</b></div>`,mx=Math.max(1,...B.map(b=>b.s/60)),cats=Object.keys(ag);
+return `<h1>Gràfiques</h1><div class="tabs">${[["w","Setmana"],["m","Mes"],["y","Any"]].map(p=>`<button class="${per==p[0]?"a":""}" data-a="per" data-p="${p[0]}">${p[1]}</button>`).join("")}</div>
+<div class="pn"><button data-a="off" data-d="-1" aria-label="Anterior">‹</button>${lab}<button data-a="off" data-d="1" aria-label="Següent">›</button></div>
+<div class="g2" style="margin-top:8px">${st("Puntuació mitjana",gs.length?fm(gs.reduce((a,d)=>a+d.g,0)/gs.length)+"/10":"—")}${st("Dies registrats",all.length)}</div>
+<div class="card"><b>Evolució de la puntuació global</b><div style="height:10px"></div>${gChart(B)}</div>
+${hc.length?hblk(hc,B,all,tot,st):""}
+<div class="card"><b>Per categoria</b>${cats.length?cats.map(n=>{const a=ag[n],v=a.t/a.n;return `<div class="row"><span>${a.e} ${esc(n)}</span><div class="bar"><i style="width:${v*10}%;background:${a.c}"></i></div><b>${fm(v)}</b></div>`}).join(""):'<div class="mut" style="margin-top:8px">Encara no hi ha dades en aquest període.</div>'}</div>`}
+function vCfg(){return `<h1>Configuració</h1><div class="card"><b>Compte</b><div class="mut" style="margin:4px 0 8px">${U?esc(U.email)+"<br>"+ss:"Sense compte: les dades només es guarden en aquest dispositiu."}</div>${U?'<button class="lnk" data-a="out">Tancar la sessió</button>':""}</div><h2>Les meves categories</h2>
+${S.cats.map((c,i)=>`<div class="card cr" style="margin-bottom:10px"><div class="em" style="--c:${c.color}">${c.emoji}</div><b>${esc(c.name)}</b>
+<button data-a="up" data-i="${i}" aria-label="Pujar">↑</button><button data-a="dn" data-i="${i}" aria-label="Baixar">↓</button><button data-a="ce" data-i="${i}" aria-label="Editar">✏️</button><button data-a="cd" data-i="${i}" aria-label="Eliminar">🗑️</button></div>`).join("")}
+<button class="pbtn" data-a="cadd">+ Afegir categoria</button><p class="mut" style="text-align:center;font-size:13px">Eliminar una categoria no esborra l’historial.</p>`}
+function render(){$("#v").innerHTML={today:vToday,hist:vHist,stats:vStats,cfg:vCfg,login:vLogin}[tab]();document.querySelector("nav").style.display=tab=="login"?"none":"flex";document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("a",b.dataset.t==tab));tapped=null}
+function openM(i){const c=i==null?{name:"",emoji:"",color:PAL[5]}:S.cats[i];M={i,name:c.name,emoji:c.emoji,color:c.color,hours:c.hours?1:0};const L=[...new Set([M.emoji,...EMO].filter(Boolean))];
+$("#m").innerHTML=`<div class="sheet"><h2 style="margin-top:0">${i==null?"Nova categoria":"Editar categoria"}</h2><input id="nm" maxlength="24" placeholder="Nom (per ex. Lectura)" value="${esc(M.name)}"><small>Emoji (obligatori)</small><div class="eg">${L.map(e=>`<button class="${e==M.emoji?"sel":""}" data-a="emo" data-v="${e}">${e}</button>`).join("")}</div><small>Color</small><div class="cg">${PAL.map(c=>`<button class="${c==M.color?"sel":""}" style="background:${c}" data-a="col" data-v="${c}" aria-label="Color"></button>`).join("")}</div><small>Vols afegir un comptador d’hores?</small><div class="tabs" style="margin:6px 0 4px"><button class="${M.hours?"":"a"}" data-a="hr" data-v="0">No</button><button class="${M.hours?"a":""}" data-a="hr" data-v="1">Sí</button></div><small>Serveix per anotar el temps: estudi, son, entrenament…</small><div id="err"></div><button class="pbtn" data-a="save">Guardar categoria</button><button class="lnk" data-a="close" style="width:100%">Cancel·lar</button></div>`;$("#m").className="show";$("#nm").oninput=e=>M.name=e.target.value}
+function ask(t,f,y){AF=f;$("#m").innerHTML=`<div class="sheet"><p style="font-weight:700;font-size:17px;margin-top:0">${t}</p><button class="pbtn" data-a="yes"${y?"":' style="background:#e0405a"'}>${y||"Sí, eliminar"}</button><button class="lnk" data-a="close" style="width:100%">Cancel·lar</button></div>`;$("#m").className="show"}
+const closeM=()=>{$("#m").className="";$("#m").innerHTML=""};
+document.addEventListener("click",e=>{if(e.target.id=="m")return closeM();const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,D=t.dataset,cats=S.cats;
+if(a=="tab"){tab=D.t;if(tab=="today")cur=T;open=null}
+else if(a=="gotoday")cur=T;
+else if(a=="dot"){const d=ens(cur),n=+D.n,c=cats.find(x=>x.id==D.c);if(d.scores[D.c]==n){delete d.scores[D.c];delete d.snap[D.c]}else{d.scores[D.c]=n;d.snap[D.c]={n:c.name,e:c.emoji,c:c.color};tapped=D.c+n}fin(cur)}
+else if(a=="clr"){const d=ens(cur);delete d.scores[D.c];delete d.snap[D.c];fin(cur)}
+else if(a=="st"){const d=ens(cur),c=cats.find(x=>x.id==D.c);d.hrs[D.c]=Math.max(0,Math.min(1439,(d.hrs[D.c]||0)+ +D.d));d.hsnap[D.c]={n:c.name,e:c.emoji,c:c.color};fin(cur)}
+else if(a=="per"){per=D.p;off=0;sel={}}else if(a=="off"){off+=+D.d;sel={}}else if(a=="pt")sel[D.ch]=+D.i;
+else if(a=="hs"){HS=D.i;sel={}}
+else if(a=="lm")lm=lm=="in"?"up":"in";
+else if(a=="auth"){doAuth();return}
+else if(a=="forgot"){const e=$("#em").value.trim();if(!e){$("#le").textContent="Escriu primer el teu correu.";return}firebase.auth().sendPasswordResetEmail(e).then(()=>{$("#le").style.color="#2a9d5c";$("#le").textContent="T’hem enviat un correu per canviar la contrasenya."}).catch(x=>{$("#le").textContent=aerr(x)});return}
+else if(a=="out")return ask("Vols tancar la sessió?",()=>{firebase.auth().signOut().then(()=>location.reload())},"Sí, tancar la sessió");
+else if(a=="reload")location.reload();
+else if(a=="hr"){M.hours=+D.v;document.querySelectorAll("[data-a=hr]").forEach(b=>b.classList.toggle("a",b.dataset.v==D.v));return}
+else if(a=="open")open=open==D.k?null:D.k;
+else if(a=="edit"){cur=D.k;tab="today"}
+else if(a=="delday")return ask("Vols eliminar aquest dia de l’historial?",()=>{delete S.days[D.k];open=null;save();closeM();render()});
+else if(a=="cadd")return openM();else if(a=="ce")return openM(+D.i);
+else if(a=="cd"){const c=cats[+D.i];return ask("Vols eliminar «"+esc(c.name)+"»? L’historial es conservarà.",()=>{cats.splice(+D.i,1);save();closeM();render()})}
+else if(a=="up"||a=="dn"){const i=+D.i,j=a=="up"?i-1:i+1;if(j>=0&&j<cats.length){[cats[i],cats[j]]=[cats[j],cats[i]];save()}}
+else if(a=="emo"||a=="col"){M[a=="emo"?"emoji":"color"]=D.v;document.querySelectorAll(a=="emo"?".eg button":".cg button").forEach(b=>b.classList.toggle("sel",b.dataset.v==D.v));return}
+else if(a=="save"){if(!M.name.trim()||!M.emoji){$("#err").textContent="Cal posar un nom i triar un emoji.";return}
+if(M.i==null)cats.push({id:"c"+Date.now(),name:M.name.trim(),emoji:M.emoji,color:M.color,hours:M.hours});else Object.assign(cats[M.i],{name:M.name.trim(),emoji:M.emoji,color:M.color,hours:M.hours});save();closeM()}
+else if(a=="yes"){AF&&AF();return}else if(a=="close")return closeM();
+render()});
+const hopts=()=>{const m={};S.cats.forEach(c=>{if(c.hours)m[c.id]={id:c.id,n:c.name,e:c.emoji}});Object.values(S.days).forEach(d=>Object.keys(d.hrs).forEach(i=>{if(!m[i]&&d.hsnap[i])m[i]={id:i,n:d.hsnap[i].n,e:d.hsnap[i].e}}));return Object.values(m)};
+const hsum=d=>{const a=Object.keys(d.hrs).filter(i=>d.hrs[i]>0).map(i=>(d.hsnap[i]?d.hsnap[i].e:"⏱")+" "+hm(d.hrs[i]));return a.length?a.join(" "):"sense hores"};
+const stp=(c,m)=>`<div class="stp"><div><small>Hores</small><div class="r"><button data-a="st" data-c="${c.id}" data-d="-60">−</button>${Math.floor(m/60)}<button data-a="st" data-c="${c.id}" data-d="60">+</button></div></div><div><small>Minuts</small><div class="r"><button data-a="st" data-c="${c.id}" data-d="-5">−</button>${m%60}<button data-a="st" data-c="${c.id}" data-d="5">+</button></div></div></div><div class="tot">Temps: ${hm(m)}</div>`;
+function hblk(hc,B,all,tot,st){const q=hc.find(x=>x.id==HS);return `<h2>Hores</h2><div class="chips">${hc.map(x=>`<button class="${x.id==HS?"a":""}" data-a="hs" data-i="${x.id}">${x.e} ${esc(x.n)}</button>`).join("")}</div><div class="g2">${st("Hores totals",hm(tot))}${st("Mitjana al dia",all.length?hm(Math.round(tot/all.length)):"—")}${st("Dies amb hores",all.filter(d=>d.hrs[HS]>0).length)}</div><div class="card"><b>${q.e} Evolució de les hores de ${esc(q.n)}</b><div style="height:10px"></div>${sChart(B)}</div>`}
+function vLogin(){const n=lm=="up";return `<div style="padding-top:8vh"><div class="brand" style="justify-content:center"><span style="font-size:32px">◔</span><span style="font-size:28px">DayMark</span></div><p class="mut" style="text-align:center">${n?"Crea el teu compte per guardar les dades":"Entra al teu compte"}</p><div class="card"><input id="em" type="email" autocomplete="email" placeholder="Correu electrònic"><input id="pw" type="password" autocomplete="${n?"new-password":"current-password"}" placeholder="Contrasenya${n?" (mínim 6 caràcters)":""}"><div id="le" style="color:#e0405a;font-weight:700;min-height:20px"></div><button class="pbtn" data-a="auth">${n?"Crear el compte":"Entrar"}</button>${n?"":'<button class="lnk" data-a="forgot" style="width:100%">He oblidat la contrasenya</button>'}</div><button class="lnk" data-a="lm" style="width:100%">${n?"Ja tinc compte: entrar":"Encara no tinc compte: registrar-me"}</button></div>`}
+const aerr=x=>({"auth/invalid-email":"El correu no és correcte.","auth/email-already-in-use":"Aquest correu ja té un compte. Prova d’entrar.","auth/weak-password":"La contrasenya ha de tenir almenys 6 caràcters.","auth/invalid-credential":"Correu o contrasenya incorrectes.","auth/wrong-password":"Correu o contrasenya incorrectes.","auth/user-not-found":"Correu o contrasenya incorrectes.","auth/too-many-requests":"Massa intents. Torna-ho a provar d’aquí una estona.","auth/network-request-failed":"No hi ha connexió a internet."}[x.code]||"Alguna cosa ha fallat. Torna-ho a provar.");
+function doAuth(){const e=$("#em").value.trim(),p=$("#pw").value;if(!e||!p){$("#le").textContent="Escriu el correu i la contrasenya.";return}const A=firebase.auth();(lm=="up"?A.createUserWithEmailAndPassword(e,p):A.signInWithEmailAndPassword(e,p)).catch(x=>{$("#le").textContent=aerr(x)})}
+function boot(){if(!CLOUD){render();return}
+try{firebase.initializeApp(FB);db=firebase.firestore()}catch(e){render();return}
+$("#v").innerHTML='<p class="mut" style="text-align:center;margin-top:40vh">Carregant…</p>';
+firebase.auth().onAuthStateChanged(async u=>{if(!u){U=null;tab="login";render();return}
+U=u;LK="daymark_"+u.uid;let st="new";
+try{const r=await db.collection("users").doc(u.uid).get();if(r.exists){S=JSON.parse(r.data().data);st="ok"}}catch(e){st="err"}
+if(st=="err"){let lc=null;try{lc=localStorage.getItem(LK)}catch(e){}if(lc){S=JSON.parse(lc);ss="Sense connexió: es mostren les dades d’aquest dispositiu"}else{$("#v").innerHTML='<div class="card" style="margin-top:20vh;text-align:center"><b>No hem pogut carregar les teves dades</b><p class="mut">Comprova la connexió a internet.</p><button class="pbtn" data-a="reload">Tornar-ho a provar</button></div>';document.querySelector("nav").style.display="none";return}}
+norm();if(st=="new"){try{localStorage.removeItem("dailyscore1")}catch(e){}save()}
+tab="today";cur=T;render()})}
+boot();
+</script></body></html>
